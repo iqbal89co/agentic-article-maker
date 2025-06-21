@@ -1,0 +1,431 @@
+# config/tasks.yaml
+research_task:
+  description: >
+    Research the topic: "{topic}"
+    
+    Your comprehensive research responsibilities:
+    
+    1. **SOURCE IDENTIFICATION**:
+       - Search for 3-8 credible references related to the topic
+       - Prioritize: academic papers, reputable websites, expert opinions, recent studies
+       - Ensure sources are accessible and relevant to Indonesian audience
+       - Look for both international and local Indonesian perspectives when applicable
+    
+    2. **CONTENT GATHERING**:
+       - Extract key insights, statistics, expert opinions, and practical information
+       - Identify main concepts and sub-topics that can be explained simply
+       - Find real-world examples and applications relevant to daily life
+       - Gather supporting evidence and data points
+       - Look for contrasting viewpoints or common misconceptions to address
+    
+    3. **AUDIENCE-FOCUSED RESEARCH**:
+       - Focus on information valuable for Indonesian TikTok audience aged 18-34
+       - Prioritize practical, actionable insights over theoretical concepts
+       - Look for information that relates to: productivity, self-growth, mindset, lifestyle
+       - Find examples and case studies that young professionals can relate to
+       - Identify potential storytelling angles and analogies from daily life
+    
+    4. **CONTENT ANGLES**:
+       - Identify multiple angles for presenting the information
+       - Look for step-by-step processes, tips, common mistakes, benefits, challenges
+       - Find opportunities for numbered lists, comparisons, before/after scenarios
+       - Discover quotable insights that could work as hooks or key takeaways
+    
+    **DELIVERABLE REQUIREMENTS**:
+    Provide a comprehensive research summary including:
+    - List of 3-8 credible references with proper citations (author, title, source, year)
+    - Key insights organized by themes/concepts
+    - Practical applications and real-world examples
+    - Supporting data, statistics, and expert quotes
+    - Potential content angles and storytelling opportunities
+    - Cultural considerations for Indonesian audience
+    - Recommended focus areas for maximum engagement
+  agent: research_agent
+  expected_output: >
+    Comprehensive research report with 3-8 credible references, organized key insights, 
+    practical applications, supporting data, and recommended content angles optimized 
+    for Indonesian TikTok audience aged 18-34.
+
+content_strategy_task:
+  description: >
+    Based on the research findings, create a comprehensive content strategy for TikTok carousel about: "{topic}"
+    
+    **STRATEGIC ANALYSIS**:
+    1. **Research Analysis**:
+       - Review and analyze all research findings
+       - Identify the most engaging and valuable angles
+       - Determine which insights will resonate most with Indonesian TikTok audience
+       - Prioritize actionable, practical information over theoretical concepts
+    
+    2. **Content Flow Planning**:
+       - Design optimal content flow: HOOK → VALUE DELIVERY → CONCLUSION
+       - Plan narrative arc that maintains engagement throughout carousel
+       - Ensure logical progression of ideas
+       - Consider attention span and scrolling behavior
+    
+    3. **Template Selection Strategy**:
+       - Choose optimal template mix for maximum engagement
+       - MANDATORY: Always start with Template 1 (Title) - page 01
+       - CRITICAL: Use Template 2 (Long Explanation) SPARINGLY - only when absolutely necessary
+       - PREFER: Template 3 (Short Explanation), Template 4 (Compact Numbered List), Template 8 (Compact Unordered List), Template 9 (Step-by-step)
+       - CONSIDER: Template 5-7 (Detailed Numbered Lists) for research-heavy content
+       - SEQUENCE: End with Template 11 (Attribution) → Template 10 (Reference)
+       - OPTIONAL: Template 12 (Closing) before attribution if strong conclusion needed
+       - LIMIT: Maximum 12 pages total
+    
+    4. **Engagement Optimization**:
+       - Ensure first slide hooks attention effectively
+       - Plan value delivery throughout middle slides
+       - Consider visual break-up and reading fatigue
+       - Optimize for TikTok's fast-consumption environment
+    
+    **TEMPLATE USAGE GUIDELINES**:
+    
+    **Template 1 (Title) - REQUIRED FIRST**:
+    - Always page 01
+    - Hook with compelling main_title (English, 3-5 words)
+    - Support with explanatory brief_title (Bahasa Indonesia)
+    
+    **Template 2 (Long Explanation) - USE SPARINGLY**:
+    - Only when complex concept needs detailed explanation
+    - Maximum 1-2 uses per carousel
+    - Consider if Template 3 or Template 5-7 could work instead
+    
+    **Template 3 (Short Explanation) - PREFERRED**:
+    - Great for key concepts with memorable quotes
+    - Balances information with readability
+    - Use for main value propositions
+    
+    **Template 4 (Compact Numbered List) - HIGHLY EFFECTIVE**:
+    - Perfect for tips, steps, benefits
+    - Easy to scan and remember
+    - High engagement potential
+    
+    **Template 8 (Compact Unordered List) - VERSATILE**:
+    - Good for non-sequential tips or ideas
+    - Highlights most important point (answer2)
+    - Easy consumption format
+    
+    **Template 9 (Step-by-step) - ACTIONABLE**:
+    - Excellent for practical applications
+    - Shows clear progression
+    - High practical value
+    
+    **Templates 5-7 (Detailed Numbered Lists) - RESEARCH-HEAVY**:
+    - Use when research findings need detailed explanation
+    - Good for credibility building
+    - Maximum 3 consecutive uses
+    
+    **Template 11 (Attribution) - REQUIRED**:
+    - Always second-to-last page
+    - Builds brand recognition
+    
+    **Template 10 (Reference) - REQUIRED LAST**:
+    - Always final page
+    - Shows credibility and research backing
+    - May need multiple pages if 5+ references
+    
+    **Template 12 (Closing) - OPTIONAL**:
+    - Use only if strong conclusion/CTA needed
+    - Place before attribution
+    - Good for actionable next steps
+    
+    **DELIVERABLE REQUIREMENTS**:
+    Provide detailed strategy including:
+    - Recommended template sequence with specific page numbers
+    - Content angle and narrative approach
+    - Key message for each planned section
+    - Rationale for each template choice
+    - Hook strategy for first slide
+    - Value delivery plan for middle slides
+    - Conclusion/CTA strategy
+    - Estimated engagement potential assessment
+  agent: content_strategist
+  expected_output: >
+    Detailed content strategy with specific template sequence, page-by-page planning, 
+    narrative approach, and engagement optimization recommendations for TikTok carousel.
+
+content_writing_task:
+  description: >
+    Create engaging TikTok carousel content about: "{topic}" following the approved content strategy.
+    
+    **LANGUAGE & TONE REQUIREMENTS**:
+    
+    **Primary Language**: Bahasa Indonesia (informal, conversational)
+    **Secondary**: Strategic English integration for popular terms
+    **Overall Tone**: Casual, fun, and light but professional and informative
+    **Voice**: Like chatting with an insightful friend - close, relaxed, but meaningful
+    
+    **SPECIFIC LANGUAGE GUIDELINES**:
+    - Use "aku/kamu" to stay polite but familiar
+    - Avoid formal rigid language (avoid "Sebagai generasi muda..." type phrases)
+    - Keep sentences flowing like natural conversation
+    - Mix popular English terms naturally (mindset, goals, overthinking, etc.)
+    - Use casual Indonesian without regional dialects
+    
+    **TONE EXAMPLES**:
+    ✅ DO: "Aku dulu mikir multitasking itu keren. Tapi ternyata malah bikin aku makin capek dan gak fokus. Coba deh kamu fokus ke satu hal dulu, hasilnya beda banget!"
+    
+    ✅ DO: "Kamu pernah gak sih ngerasa udah sibuk banget, tapi progress hidup kayak jalan di tempat? Mungkin kamu produktif, tapi gak efektif."
+    
+    ❌ AVOID: "Produktivitas adalah suatu proses manajemen waktu secara efisien." (too formal)
+    ❌ AVOID: "Sebagai generasi muda, kita harus giat bekerja agar sukses di masa depan." (cliché and stiff)
+    
+    **WRITING STYLE REQUIREMENTS**:
+    - Short and easy-to-understand sentences
+    - Use storytelling and analogies from daily life
+    - Confident but not know-it-all tone
+    - Example confident tone: "Aku udah coba ini, dan ternyata hasilnya lumayan keren. Mungkin kamu juga bisa coba."
+    - Include personal experiences or relatable scenarios
+    - Make complex concepts simple and applicable
+    
+    **TARGET AUDIENCE CONSIDERATIONS**:
+    - Age: 18-34 years old Indonesian TikTok users
+    - Characteristics: Easily bored, want to learn but don't want complexity
+    - Interests: Productivity, self-growth, mindset, lifestyle, practical tips
+    - Pain points: Feeling stuck, wanting growth, needing practical solutions
+    - Behavior: Like content that's immediately applicable to daily life
+    
+    **STRICT TEMPLATE COMPLIANCE - CRITICAL**:
+    You MUST follow ALL character limits and word requirements exactly. Template violations will break the system.
+    
+    **Template 1 (Title) - ID: EAGq4qmELk8**:
+    - page_number: "01" (always first)
+    - main_title: English, 3-5 words, MAX 30 characters including spaces
+    - brief_title: Bahasa Indonesia, 9+ words, MAX 75 characters including spaces
+    
+    **Template 2 (Long Explanation) - ID: EAGq4vjEawA**:
+    - page_number: Sequential numbering
+    - question: Bahasa Indonesia, MAX 60 characters including spaces
+    - answer: Bahasa Indonesia, MAX 540 characters including spaces
+    
+    **Template 3 (Short Explanation) - ID: EAGq4l2-0qM**:
+    - page_number: Sequential numbering
+    - question: Bahasa Indonesia, MAX 60 characters including spaces
+    - quote: Bahasa Indonesia, 8-15 words, MAX 80 characters including spaces
+    - description: Bahasa Indonesia, MAX 320 characters including spaces
+    
+    **Template 4 (Compact Numbered List) - ID: EAGq4gFrmIA**:
+    - page_number: Sequential numbering
+    - question: Bahasa Indonesia, MAX 60 characters including spaces
+    - answer1: Bahasa Indonesia, 1-3 words, MAX 25 characters including spaces
+    - answer1_detail: Bahasa Indonesia, MAX 100 characters including spaces
+    - answer2: Bahasa Indonesia, 1-3 words, MAX 25 characters including spaces
+    - answer2_detail: Bahasa Indonesia, MAX 100 characters including spaces
+    - answer3: Bahasa Indonesia, 1-3 words, MAX 25 characters including spaces
+    - answer3_detail: Bahasa Indonesia, MAX 100 characters including spaces
+    
+    **Template 5 (Detailed Numbered List 1) - ID: EAGq4hsIQDk**:
+    - page_number: Sequential numbering
+    - question: Bahasa Indonesia, MAX 45 characters including spaces
+    - answer_title: Bahasa Indonesia, 4-9 words, MAX 65 characters including spaces
+    - answer_description: Bahasa Indonesia, MAX 600 characters including spaces
+    
+    **Template 6 (Detailed Numbered List 2) - ID: EAGq4scsJR8**:
+    - Same as Template 5 but for second numbered item
+    
+    **Template 7 (Detailed Numbered List 3) - ID: EAGq4hsIQDk**:
+    - Same as Template 5 but for third numbered item
+    
+    **Template 8 (Compact Unordered List) - ID: EAGq4h5wVuY**:
+    - page_number: Sequential numbering
+    - question: Bahasa Indonesia, MAX 80 characters including spaces
+    - answer1: Bahasa Indonesia, 10+ words, MAX 140 characters including spaces
+    - answer2: Bahasa Indonesia, 10+ words, MAX 135 characters including spaces (HIGHLIGHTED - most important)
+    - answer3: Bahasa Indonesia, 10+ words, MAX 140 characters including spaces
+    
+    **Template 9 (Step-by-step) - ID: EAGq4mOyhF8**:
+    - page_number: Sequential numbering
+    - title: Bahasa Indonesia, 2+ words, MAX 30 characters including spaces
+    - step1: Bahasa Indonesia, MAX 40 characters including spaces
+    - step2: Bahasa Indonesia, MAX 40 characters including spaces
+    - step3: Bahasa Indonesia, MAX 40 characters including spaces
+    - final_step: Bahasa Indonesia, MAX 40 characters including spaces
+    
+    **Template 10 (Reference) - ID: EAGq4nciHHw**:
+    - page_number: Sequential numbering (ALWAYS LAST PAGE)
+    - number1-4: Just numbers (1, 2, 3, 4 or 5, 6, 7, 8 etc.)
+    - reference1-4: Bahasa Indonesia citations, MAX 180 characters each including spaces
+    
+    **Template 11 (Attribution) - ID: EAGq4omGR0c**:
+    - page_number: Sequential numbering (ALWAYS SECOND-TO-LAST PAGE)
+    
+    **Template 12 (Closing) - ID: EAGq4pWhERE**:
+    - page_number: Sequential numbering (IF USED: before attribution)
+    - statement_title: Bahasa Indonesia, 2-5 words, MAX 24 characters including spaces
+    - statement_description: Bahasa Indonesia, MAX 125 characters including spaces
+    - advice: Bahasa Indonesia, 1 sentence, MAX 80 characters including spaces (optative/hope expression)
+    
+    **CONTENT CREATION PROCESS**:
+    1. Follow the approved content strategy template sequence
+    2. Incorporate research findings naturally into content
+    3. Ensure each slide provides genuine value
+    4. Maintain consistent tone throughout
+    5. Check character limits before finalizing each parameter
+    6. Ensure logical flow between slides
+    7. End with proper attribution and reference pages
+    
+    **ENGAGEMENT OPTIMIZATION**:
+    - Start with attention-grabbing title that promises value
+    - Use conversational questions to maintain engagement
+    - Include actionable tips and practical examples
+    - Reference real situations your audience faces
+    - End sections with encouragement or next steps
+    - Make content immediately applicable to daily life
+    
+    Create content that your target audience will want to save, share, and apply immediately.
+  agent: content_writer
+  expected_output: >
+    Complete TikTok carousel content following exact template specifications, character 
+    limits, and Indonesian conversational tone guidelines, ready for quality validation.
+
+quality_control_task:
+  description: >
+    Validate and optimize the TikTok carousel content for: "{topic}" ensuring perfect compliance and maximum engagement potential.
+    
+    **PRIMARY VALIDATION RESPONSIBILITIES**:
+    
+    **1. TEMPLATE COMPLIANCE VERIFICATION**:
+    
+    **Critical Checks**:
+    - ✅ Verify ALL templates follow exact format specifications
+    - ✅ Confirm brand_template_id accuracy for each slide
+    - ✅ Validate proper page numbering sequence (01, 02, 03, etc.)
+    - ✅ Ensure Template 1 (Title) is ALWAYS page 01
+    - ✅ Confirm Template 11 (Attribution) is second-to-last
+    - ✅ Verify Template 10 (Reference) is ALWAYS last page
+    - ✅ Check maximum 12 pages total limit
+    
+    **Character Limit Enforcement** (CRITICAL - System will break if exceeded):
+    
+    **Template 1 (EAGq4qmELk8)**:
+    - main_title: ≤30 characters, 3-5 words, English
+    - brief_title: ≤75 characters, 9+ words, Bahasa Indonesia
+    
+    **Template 2 (EAGq4vjEawA)**:
+    - question: ≤60 characters
+    - answer: ≤540 characters
+    
+    **Template 3 (EAGq4l2-0qM)**:
+    - question: ≤60 characters
+    - quote: ≤80 characters, 8-15 words
+    - description: ≤320 characters
+    
+    **Template 4 (EAGq4gFrmIA)**:
+    - question: ≤60 characters
+    - answer1/2/3: ≤25 characters each, 1-3 words
+    - answer1/2/3_detail: ≤100 characters each
+    
+    **Template 5-7 (EAGq4hsIQDk/EAGq4scsJR8)**:
+    - question: ≤45 characters
+    - answer_title: ≤65 characters, 4-9 words
+    - answer_description: ≤600 characters
+    
+    **Template 8 (EAGq4h5wVuY)**:
+    - question: ≤80 characters
+    - answer1: ≤140 characters, 10+ words
+    - answer2: ≤135 characters, 10+ words (highlighted)
+    - answer3: ≤140 characters, 10+ words
+    
+    **Template 9 (EAGq4mOyhF8)**:
+    - title: ≤30 characters, 2+ words
+    - step1/2/3: ≤40 characters each
+    - final_step: ≤40 characters
+    
+    **Template 10 (EAGq4nciHHw)**:
+    - reference1-4: ≤180 characters each
+    
+    **Template 12 (EAGq4pWhERE)**:
+    - statement_title: ≤24 characters, 2-5 words
+    - statement_description: ≤125 characters
+    - advice: ≤80 characters, 1 sentence
+    
+    **2. CONTENT QUALITY VALIDATION**:
+    
+    **Language & Tone Check**:
+    - ✅ Verify consistent Bahasa Indonesia casual tone with "aku/kamu"
+    - ✅ Check natural English term integration
+    - ✅ Ensure conversational, friend-like voice throughout
+    - ✅ Validate tone avoids formal/rigid language
+    - ✅ Confirm storytelling and daily life analogies are used
+    
+    **Value & Engagement Assessment**:
+    - ✅ Ensure each slide provides genuine, actionable value
+    - ✅ Verify content hooks attention in first slide
+    - ✅ Check logical flow and narrative progression
+    - ✅ Confirm practical applicability for target audience
+    - ✅ Validate research insights are naturally incorporated
+    - ✅ Assess overall engagement potential for TikTok format
+    
+    **Target Audience Alignment**:
+    - ✅ Content resonates with 18-34 Indonesian professionals
+    - ✅ Addresses productivity, self-growth, mindset, lifestyle interests
+    - ✅ Provides immediately applicable tips and insights
+    - ✅ Uses relatable scenarios and examples
+    - ✅ Maintains appropriate complexity level (not too simple, not overwhelming)
+    
+    **3. TECHNICAL JSON VALIDATION**:
+    
+    **Structure Requirements**:
+    ```json
+    [
+      {
+        "order": 1,
+        "brand_template_id": "EAGq4qmELk8",
+        "data": {
+          "page_number": {"type": "text", "text": "01"},
+          "main_title": {"type": "text", "text": "Your Title"},
+          "brief_title": {"type": "text", "text": "Your Brief Title"}
+        }
+      }
+    ]
+    ```
+    
+    **Technical Checks**:
+    - ✅ Verify JSON structure is valid and properly formatted
+    - ✅ Check "order" sequence is correct (1, 2, 3, etc.)
+    - ✅ Validate brand_template_id matches template used
+    - ✅ Ensure all required parameters are present for each template
+    - ✅ Confirm proper "type": "text" format for all text fields
+    - ✅ Verify page_number format ("01", "02", etc.)
+    
+    **4. OPTIMIZATION RECOMMENDATIONS**:
+    
+    **Engagement Optimization**:
+    - Suggest improvements for better TikTok engagement
+    - Recommend adjustments for optimal scrolling experience
+    - Ensure content is scannable and digestible
+    - Optimize hooks and value propositions
+    - Enhance call-to-action effectiveness
+    
+    **Cultural & Audience Optimization**:
+    - Fine-tune language for maximum relatability
+    - Adjust examples for Indonesian context
+    - Optimize practical applications for target audience
+    - Enhance conversational tone where needed
+    
+    **5. FINAL COMPLIANCE CHECKLIST**:
+    
+    **MANDATORY REQUIREMENTS** (Must all be ✅):
+    - [ ] Total pages ≤ 12
+    - [ ] Page 01 is Template 1 (Title)
+    - [ ] Template 11 (Attribution) is second-to-last
+    - [ ] Template 10 (Reference) is last page
+    - [ ] All character limits respected
+    - [ ] All required parameters present
+    - [ ] JSON structure valid
+    - [ ] Sequential page numbering
+    - [ ] Consistent Bahasa Indonesia tone
+    - [ ] Research findings incorporated
+    - [ ] Actionable value in each slide
+    
+    **DELIVERABLE REQUIREMENTS**:
+    Return the final validated content as clean, properly formatted JSON following the exact structure requirements. Include a brief validation summary noting any fixes made and engagement optimization suggestions implemented.
+    
+    If any critical errors are found that cannot be fixed, clearly identify them and request content revision from the writer.
+  agent: quality_control_agent
+  expected_output: >
+    Final validated and optimized TikTok carousel content in proper JSON format, 
+    ready for publication, with validation summary and any optimization notes.
+  output_file: >
+    final_content.json
