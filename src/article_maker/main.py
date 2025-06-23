@@ -15,6 +15,8 @@ app = Flask(__name__)
 # In-memory storage for task status and results
 tasks = {}
 
+# TODO: add  simple api key auth
+
 def run_article_maker_task(task_id, topic):
     """
     Background function to run the ArticleMaker crew

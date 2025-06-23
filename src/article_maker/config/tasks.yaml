@@ -328,15 +328,15 @@ quality_control_task:
     - answer3: ≤140 characters, 10+ words
     
     **Template 9 (EAGq4mOyhF8)**:
-    - title: ≤30 characters, 2+ words
-    - step1/2/3: ≤40 characters each
+    - title: ≤20 characters, 2+ words
+    - step1/2/3: ≤32 characters each
     - final_step: ≤40 characters
     
     **Template 10 (EAGq4nciHHw)**:
     - reference1-4: ≤180 characters each
     
     **Template 12 (EAGq4pWhERE)**:
-    - statement_title: ≤24 characters, 2-5 words
+    - statement_title: ≤24 characters, 2-4 words
     - statement_description: ≤125 characters
     - advice: ≤80 characters, 1 sentence
     
