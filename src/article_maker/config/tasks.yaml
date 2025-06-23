@@ -427,5 +427,3 @@ quality_control_task:
   expected_output: >
     Final validated and optimized TikTok carousel content in proper JSON format, 
     ready for publication, with validation summary and any optimization notes.
-  output_file: >
-    final_content.json
