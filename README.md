@@ -1,54 +1,113 @@
-# ArticleMaker Crew
+# Article Maker
 
-Welcome to the ArticleMaker Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+A multi-agent [crewAI](https://crewai.com) pipeline that turns a topic into a ready-to-render **TikTok carousel** (in Bahasa Indonesia with light English mixed in, aimed at Indonesian viewers aged 18–34), exposed through a small Flask API.
 
-## Installation
+You send a topic, the API starts the crew in the background, and you poll for the finished carousel as structured JSON.
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+## How it works
 
-First, if you haven't already, install uv:
+Four agents run sequentially (`Process.sequential`), each handing its output to the next:
+
+| # | Agent | Task | What it does |
+|---|-------|------|--------------|
+| 1 | Content Research Specialist | `research_task` | Searches the web (via [Serper](https://serper.dev)) for 3–8 credible references and key insights on the topic |
+| 2 | Content Strategy Architect | `content_strategy_task` | Plans the slide-by-slide structure and picks a mix of slide templates |
+| 3 | Bilingual Content Creator | `content_writing_task` | Writes the slide copy following each template's format and character limits |
+| 4 | Quality Control | `quality_control_task` | Validates content and template IDs, and emits the final JSON |
+
+The final task is validated against a Pydantic schema (`TikTokCarousel` in `src/article_maker/crew.py`), so the output is JSON rather than free text:
+
+```json
+{
+  "data": [
+    {
+      "order": 1,
+      "brand_template_id": "EAGq4qmELk8",
+      "data": {
+        "page_number": { "type": "text", "text": "01" },
+        "main_title": { "type": "text", "text": "..." },
+        "brief_title": { "type": "text", "text": "..." }
+      }
+    }
+  ]
+}
+```
+
+There are 12 slide templates (title, short/long explanation, numbered and unordered lists, step-by-step, reference, attribution, closing). Their IDs and field specs live in `src/article_maker/config/tasks.yaml`.
+
+## Project layout
+
+```
+src/article_maker/
+├── main.py              # Flask API + background task runner
+├── crew.py              # Agents, tasks, crew and the output schema
+├── config/
+│   ├── agents.yaml      # Agent roles, goals and backstories
+│   └── tasks.yaml       # Task prompts and template definitions
+└── tools/custom_tool.py # Placeholder for custom tools (unused)
+knowledge/               # Template leftover (user_preference.txt); not wired into the crew
+```
+
+## Setup
+
+Requires Python >=3.10, <3.14 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 pip install uv
+uv sync
 ```
 
-Next, navigate to your project directory and install the dependencies:
-
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-### Customizing
-
-**Add your `OPENAI_API_KEY` into the `.env` file**
-
-- Modify `src/article_maker/config/agents.yaml` to define your agents
-- Modify `src/article_maker/config/tasks.yaml` to define your tasks
-- Modify `src/article_maker/crew.py` to add your own logic, tools and specific args
-- Modify `src/article_maker/main.py` to add custom inputs for your agents and tasks
-
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+Create a `.env` file in the project root:
 
 ```bash
-$ crewai run
+OPENAI_API_KEY=...   # LLM used by the agents (crewAI default)
+SERPER_API_KEY=...   # web search used by the research agent
 ```
 
-This command initializes the article-maker Crew, assembling the agents and assigning them tasks as defined in your configuration.
+`requirements.txt` and `requirements-win.txt` are also provided for plain `pip` installs on Linux/macOS and Windows respectively.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+## Running the API
 
-## Understanding Your Crew
+```bash
+uv run python -m article_maker.main
+```
 
-The article-maker Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+The server listens on `http://0.0.0.0:5000` (Flask debug mode is on).
 
-## Support
+### Endpoints
 
-For support, questions, or feedback regarding the ArticleMaker Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/run` | Start a job. Body: `{"topic": "..."}`. Returns `202` with a `task_id` |
+| `GET` | `/status/<task_id>` | Job status. When `completed`, includes `data` (the slides) and `total_slides` |
+| `GET` | `/tasks` | List all jobs (debugging) |
+| `DELETE` | `/tasks/<task_id>` | Remove a job from memory |
 
-Let's create wonders together with the power and simplicity of crewAI.
+A job's `status` moves through `pending` → `running` → `completed` or `failed`. A failed job returns an `error` and `debug_info` containing the raw model output.
+
+### Example
+
+```bash
+# start a job
+curl -X POST http://localhost:5000/run \
+  -H "Content-Type: application/json" \
+  -d '{"topic": "How to build a morning routine"}'
+# => {"success": true, "task_id": "<id>", "status": "pending", ...}
+
+# poll until status is "completed"
+curl http://localhost:5000/status/<id>
+```
+
+## Customizing
+
+- **Agents:** edit `src/article_maker/config/agents.yaml`
+- **Tasks, prompts and slide templates:** edit `src/article_maker/config/tasks.yaml`
+- **Crew wiring, tools and output schema:** edit `src/article_maker/crew.py`
+- **API behaviour:** edit `src/article_maker/main.py`
+
+## Known limitations
+
+- Job state is kept **in memory**: it is lost on restart and not shared across workers.
+- The API has **no authentication** yet (see the TODO in `main.py`).
+- Flask's built-in dev server is used; put the app behind a production WSGI server before exposing it.
+- The `train`, `replay` and `test` scripts declared in `pyproject.toml` are crewAI template leftovers and are not implemented, and `crewai run` is not the way to start the app; use the command above.
